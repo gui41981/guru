@@ -41,7 +41,7 @@ index 0000000..0000000 100755
 +
  # drm_mode_config_funcs lost its .output_poll_changed member in 6.12.
  compile_test EVDI_HAVE_OUTPUT_POLL_CHANGED <<'EOF'
- #include <drm/drm_mode_config.h'
+ #include <drm/drm_mode_config.h>
 diff --git a/module/evdi_drm_drv.h b/module/evdi_drm_drv.h
 index 0000000..0000000 100644
 --- a/module/evdi_drm_drv.h

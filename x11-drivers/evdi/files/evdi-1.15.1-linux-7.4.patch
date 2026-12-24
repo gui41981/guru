@@ -18,7 +18,7 @@ diff --git a/module/conftest.sh b/module/conftest.sh
 index 0000000..0000000 100755
 --- a/module/conftest.sh
 +++ b/module/conftest.sh
-@@ -149,6 +149,23 @@ compile_test EVDI_HAVE_DRM_GEM_PLANE_HELPER_PREPARE_FB <<'EOF'
+@@ -148,8 +148,25 @@ compile_test EVDI_HAVE_DRM_GEM_PLANE_HELPER_PREPARE_FB <<'EOF'
  void *conftest = (void *)&drm_gem_plane_helper_prepare_fb;
  EOF
  
@@ -46,7 +46,7 @@ diff --git a/module/evdi_drm_drv.h b/module/evdi_drm_drv.h
 index 0000000..0000000 100644
 --- a/module/evdi_drm_drv.h
 +++ b/module/evdi_drm_drv.h
-@@ -36,7 +36,11 @@
+@@ -36,5 +36,9 @@
  #include <drm/drm_rect.h>
  #include <drm/drm_gem.h>
  #include <drm/drm_framebuffer.h>
@@ -62,7 +62,7 @@ diff --git a/module/evdi_fb.c b/module/evdi_fb.c
 index 0000000..0000000 100644
 --- a/module/evdi_fb.c
 +++ b/module/evdi_fb.c
-@@ -19,7 +19,11 @@
+@@ -19,6 +19,10 @@
  #endif
  #include <drm/drm_crtc.h>
  #include <drm/drm_crtc_helper.h>
@@ -78,7 +78,7 @@ diff --git a/module/evdi_modeset.c b/module/evdi_modeset.c
 index 0000000..0000000 100644
 --- a/module/evdi_modeset.c
 +++ b/module/evdi_modeset.c
-@@ -204,7 +204,11 @@ static const struct drm_crtc_funcs evdi_crtc_funcs = {
+@@ -207,4 +207,8 @@ static const struct drm_crtc_funcs evdi_crtc_funcs = {
 +#ifdef EVDI_HAVE_CRTC_PLANE_FUNCS_RESET
  	.reset                  = drm_atomic_helper_crtc_reset,
 +#else
@@ -87,7 +87,7 @@ index 0000000..0000000 100644
  	.destroy                = evdi_crtc_destroy,
  	.set_config             = drm_atomic_helper_set_config,
  	.page_flip              = drm_atomic_helper_page_flip,
-@@ -423,7 +427,11 @@ static const struct drm_plane_funcs evdi_plane_funcs = {
+@@ -420,6 +424,10 @@ static const struct drm_plane_funcs evdi_plane_funcs = {
  	.update_plane = drm_atomic_helper_update_plane,
  	.disable_plane = drm_atomic_helper_disable_plane,
  	.destroy = drm_plane_cleanup,
